@@ -1,0 +1,228 @@
+// BAI DOC theo cot "Reading" cua trang Scope and sequence (file .mht nguoi dung gui): dung DANG BAI, chu de, tu vung, mau cau cua tung bai.
+// Loi van TU VIET cho app, khong chep bai doc cua sach.
+// k = dang bai; l = cac dong [hinh, tieng Anh, nghia]; '@' = be Doi Tim
+// q = cau hoi [cau hoi, nghia, dap an DUNG, dap an sai...]; dap an bat dau bang '=' la chu, con lai la hinh
+const BAI_DOC = {
+  u1: { k: 'Bài miêu tả', t: 'My school bag', v: 'Cặp sách của mình', l: [
+    ['🎒', "This is my school bag. It's red.", 'Đây là cặp sách của mình. Nó màu đỏ.'],
+    ['📕', "What's this? It's my book.", 'Đây là cái gì? Đó là quyển sách của mình.'],
+    ['✏️', "This is my pencil. It's yellow.", 'Đây là bút chì của mình. Nó màu vàng.'],
+    ['#rubber', "This is my rubber. It's pink and blue.", 'Đây là cục tẩy của mình. Nó màu hồng và xanh dương.'],
+    ['📏', "This is my ruler. It's yellow, too.", 'Đây là cái thước của mình. Nó cũng màu vàng.'],
+    ['🚪', 'Open the door. Hello, school!', 'Mở cửa ra nào. Xin chào trường học!'],
+  ], q: [["What's pink and blue?", 'Cái gì màu hồng và xanh dương?', '#rubber', '✏️', '📕'], ["What's red?", 'Cái gì màu đỏ?', '🎒', '✏️', '📏'], ['Is the pencil yellow?', 'Bút chì màu vàng à?', '=Yes', '=No']] },
+  u2: { k: 'Bài thơ', t: 'I love my toys', v: 'Mình yêu đồ chơi của mình', l: [
+    ['🪁', "This is my kite. It's pink and white.", 'Đây là diều của mình. Nó màu hồng và trắng.'],
+    ['🚗', 'This is my car. It goes so far.', 'Đây là ô tô của mình. Nó chạy thật xa.'],
+    ['🧸', "This is my ted. He's on my bed.", 'Đây là gấu bông của mình. Bạn ấy ở trên giường.'],
+    ['⚽', 'This is my ball. I love them all!', 'Đây là quả bóng của mình. Mình yêu tất cả!'],
+    ['@', "What's your favourite toy?", 'Đồ chơi bạn thích nhất là gì?'],
+  ], q: [["What's pink and white?", 'Cái gì màu hồng và trắng?', '🪁', '🚗', '🧸'], ["Who's on the bed?", 'Ai ở trên giường?', '🧸', '⚽', '🪁'], ['What goes so far?', 'Cái gì chạy thật xa?', '🚗', '🧸', '⚽']] },
+  u3: { k: 'Bài hướng dẫn', t: 'Move like a bat!', v: 'Vận động như bạn dơi!', l: [
+    ['#hands', 'These are your hands. Clap your hands!', 'Đây là hai tay của bạn. Vỗ tay nào!'],
+    ['👃', 'This is your nose. Touch your nose!', 'Đây là mũi của bạn. Chạm vào mũi nào!'],
+    ['#legs', 'These are your legs. Shake your legs!', 'Đây là hai chân của bạn. Lắc chân nào!'],
+    ['#eyes', 'Close your eyes. Open your eyes!', 'Nhắm mắt lại. Mở mắt ra!'],
+    ['#arms', 'Put up your arms. One, two, three!', 'Giơ hai cánh tay lên. Một, hai, ba!'],
+    ['@', "Look! You're a bat, like me!", 'Nhìn kìa! Bạn là bạn dơi giống mình rồi!'],
+  ], q: [['Clap your...', 'Vỗ cái gì?', '#hands', '👃', '#eyes'], ['Close your...', 'Nhắm cái gì?', '#eyes', '#legs', '#hands'], ['Shake your...', 'Lắc cái gì?', '#legs', '👃', '#eyes']] },
+  u4: { k: 'Bài tự giới thiệu', t: "I'm a pilot", v: 'Chú là phi công', l: [
+    ['#p:pilot', "Hello! My name's Nam. I'm a pilot.", 'Xin chào! Chú tên là Nam. Chú là phi công.'],
+    ['#p:nurse', "This is my mum. She's a nurse.", 'Đây là mẹ chú. Bà ấy là y tá.'],
+    ['#p:farmer', "This is my dad. He's a farmer.", 'Đây là bố chú. Ông ấy là nông dân.'],
+    ['#p:teacher', "This is my sister. Is she a pilot? No, she isn't. She's a teacher.", 'Đây là chị gái chú. Chị ấy là phi công à? Không phải. Chị ấy là giáo viên.'],
+    ['@', "This is my friend, Purple Bat. She's a hero!", 'Đây là bạn của chú, Dơi Tím. Bạn ấy là người hùng!'],
+  ], q: [["What's Nam?", 'Chú Nam làm nghề gì?', '#p:pilot', '#p:farmer', '#p:doctor'], ["What's his mum?", 'Mẹ chú Nam làm nghề gì?', '#p:nurse', '#p:teacher', '#p:zookeeper'], ['Is his dad a farmer?', 'Bố chú Nam là nông dân à?', '=Yes', '=No']] },
+  u5: { k: 'Bài câu đố', t: 'Find Purple Bat!', v: 'Tìm Dơi Tím nào!', l: [
+    ['@', "I'm in the park. Where am I?", 'Mình ở trong công viên. Mình ở đâu nhỉ?'],
+    ['#slide', "I'm not on the slide.", 'Mình không ở trên cầu trượt.'],
+    ['#pool', "I'm not in the pool.", 'Mình không ở trong bể bơi.'],
+    ['#seesaw', "I'm not under the seesaw.", 'Mình không ở dưới bập bênh.'],
+    ['#say:❓', "It's big. It's green. I'm in it!", 'Nó to. Nó màu xanh lá. Mình ở trong đó!'],
+    ['@', 'Where am I? Can you find me?', 'Mình ở đâu? Bạn tìm được mình không?'],
+  ], q: [["Where's Purple Bat?", 'Dơi Tím ở đâu?', '🌳', '#slide', '#pool'], ['Is she in the pool?', 'Bạn ấy ở trong bể bơi à?', '=No', '=Yes'], ["What's big and green?", 'Cái gì to và màu xanh lá?', '🌳', '#seesaw', '#slide']] },
+  u6: { k: 'Truyện có chú thích', t: "Who's this?", v: 'Ai đây nhỉ?', l: [
+    ['#hat', "This is Dad's hat.", 'Đây là mũ của bố.'],
+    ['#shoes', "These are Mum's shoes.", 'Đây là đôi giày của mẹ.'],
+    ['👜', "This is Grandma's bag.", 'Đây là túi của bà.'],
+    ['☂️', "This is my cousin's umbrella.", 'Đây là ô của em họ mình.'],
+    ['#say:❓', "Who's this? Is it Mum? No, it isn't.", 'Ai đây nhỉ? Mẹ à? Không phải.'],
+    ['@', "It's Purple Bat!", 'Đó là Dơi Tím!'],
+  ], q: [["What's Dad's?", 'Cái gì là của bố?', '#hat', '👜', '#shoes'], ["What's Grandma's?", 'Cái gì là của bà?', '👜', '☂️', '#hat'], ["Who's this?", 'Cuối cùng là ai?', '@', '#p:mum', '#p:grandma']] },
+  u7: { k: 'Truyện có chú thích', t: 'The big coat', v: 'Cái áo khoác to', l: [
+    ['🧥', "Look at Leo! Is this his coat? No, it isn't.", 'Nhìn Leo kìa! Đây là áo khoác của bạn ấy à? Không phải.'],
+    ['#ai:Dad', "It's Dad's coat. It's very big!", 'Đó là áo khoác của bố. Nó to lắm!'],
+    ['👖', "Are these his trousers? No, they aren't.", 'Đây là quần dài của bạn ấy à? Không phải.'],
+    ['#p:grandpa', "They're Grandpa's trousers!", 'Đó là quần của ông!'],
+    ['👗', "This is Mia. This is her dress. It's pink.", 'Đây là Mia. Đây là váy của bạn ấy. Nó màu hồng.'],
+    ['🧦', "Where's Purple Bat? She's in Dad's sock!", 'Dơi Tím đâu rồi? Bạn ấy ở trong tất của bố!'],
+  ], q: [["What's Dad's?", 'Cái gì là của bố?', '🧥', '👗', '👖'], ["What's pink?", 'Cái gì màu hồng?', '👗', '🧥', '👖'], ["Are they Leo's trousers?", 'Đó là quần dài của Leo à?', '=No', '=Yes']] },
+  u8: { k: 'Trang web', t: "Mia's home page", v: 'Trang web của Mia', l: [
+    ['🏠', 'Welcome to my webpage! This is my house.', 'Chào mừng bạn đến trang web của mình! Đây là nhà mình.'],
+    ['#room:kitchen', 'The kitchen is downstairs.', 'Nhà bếp ở tầng dưới.'],
+    ['#room:living', 'The living room is downstairs, too.', 'Phòng khách cũng ở tầng dưới.'],
+    ['#room:bed', 'My bedroom is upstairs.', 'Phòng ngủ của mình ở trên tầng.'],
+    ['#room:garden', "Where are Mum and Dad? They're in the garden.", 'Bố mẹ mình ở đâu? Bố mẹ ở ngoài vườn.'],
+    ['#room:bath', 'Is Purple Bat in the bathroom? Yes, she is!', 'Dơi Tím ở trong phòng tắm à? Đúng rồi!'],
+  ], q: [["Where's the bedroom?", 'Phòng ngủ ở đâu?', '#stairs:up', '#stairs:down'], ['Where are Mum and Dad?', 'Bố mẹ ở đâu?', '#room:garden', '#room:kitchen', '#room:living'], ['Is Purple Bat in the garden?', 'Dơi Tím ở ngoài vườn à?', '=No', '=Yes']] },
+  u9: { k: 'Bài thông tin', t: "What's in your lunch box?", v: 'Hộp cơm trưa của bạn có gì?', l: [
+    ['#ai:Mia', "I'm Mia. I've got two sandwiches and an apple.", 'Mình là Mia. Mình có hai cái bánh mì kẹp và một quả táo.'],
+    ['#ai:Leo', "I'm Leo. I've got a banana and a drink.", 'Mình là Leo. Mình có một quả chuối và đồ uống.'],
+    ['#ai:Kim', "I'm Kim. I've got a pear. I haven't got a drink.", 'Mình là Kim. Mình có một quả lê. Mình không có đồ uống.'],
+    ['@', "I'm Purple Bat. I've got ten tomatoes!", 'Mình là Dơi Tím. Mình có mười quả cà chua!'],
+    ['🍎', 'Fruit is good for you!', 'Trái cây tốt cho bạn!'],
+  ], q: [["What's Leo got?", 'Leo có gì?', '🍌', '🍎', '🍐'], ["Who's got ten tomatoes?", 'Ai có mười quả cà chua?', '@', '#ai:Kim', '#ai:Leo'], ['Has Kim got a drink?', 'Kim có đồ uống không?', '=No', '=Yes']] },
+  u10: { k: 'Lá thư', t: 'Dear Grandma', v: 'Bà yêu quý', l: [
+    ['✍️', "Dear Grandma, I've got a new friend!", 'Bà yêu quý, cháu có một bạn mới!'],
+    ['#p:long', "Her name's Lan. She's got long hair.", 'Bạn ấy tên là Lan. Bạn ấy có tóc dài.'],
+    ['🪁', "She's got a kite. It's a pink diamond.", 'Bạn ấy có cái diều. Nó là hình thoi màu hồng.'],
+    ['🤖', "She's got a robot. It's got a square face.", 'Bạn ấy có người máy. Nó có mặt hình vuông.'],
+    ['@', "Purple Bat is my friend, too. She hasn't got long hair!", 'Dơi Tím cũng là bạn cháu. Bạn ấy không có tóc dài!'],
+    ['#ai:Mia', 'Love, Mia.', 'Cháu yêu bà, Mia.'],
+  ], q: [["Who's Lan?", 'Lan là bạn nào?', '#p:long', '#p:curly', '#p:blond'], ["What's got a square face?", 'Cái gì có mặt hình vuông?', '🤖', '🪁', '🧸'], ['Has Purple Bat got long hair?', 'Dơi Tím có tóc dài không?', '=No', '=Yes']] },
+  u11: { k: 'Bài thơ đố', t: 'Guess the animal!', v: 'Đoán con vật nào!', l: [
+    ['#say:❓', "I'm big and grey. I like to play.", 'Mình to và màu xám. Mình thích chơi.'],
+    ['🐘', "I'm an elephant!", 'Mình là con voi!'],
+    ['#say:❓', "I'm very tall. I'm not small.", 'Mình rất cao. Mình không nhỏ.'],
+    ['🦒', "I'm a giraffe!", 'Mình là hươu cao cổ!'],
+    ['#say:❓', "I'm long and green. I like to be clean.", 'Mình dài và màu xanh lá. Mình thích sạch sẽ.'],
+    ['🐍', "I'm a snake!", 'Mình là con rắn!'],
+    ['@', "I'm little. I like the night. Goodnight!", 'Mình nhỏ bé. Mình thích ban đêm. Chúc ngủ ngon!'],
+  ], q: [["It's big and grey. What is it?", 'Nó to và màu xám. Con gì?', '🐘', '🐍', '🦜'], ["It's very tall. What is it?", 'Nó rất cao. Con gì?', '🦒', '🐒', '🐍'], ["It's long and green. What is it?", 'Nó dài và màu xanh lá. Con gì?', '🐍', '🐘', '🦒']] },
+  u12: { k: 'Bài thông tin', t: 'Our dinner', v: 'Bữa tối của chúng mình', l: [
+    ['@', 'What do you like for dinner?', 'Bạn thích ăn tối món gì?'],
+    ['#ai:Leo', "I'm Leo. I like rice and meat.", 'Mình là Leo. Mình thích cơm và thịt.'],
+    ['#ai:Mia', "I'm Mia. I like fish. I don't like meat.", 'Mình là Mia. Mình thích cá. Mình không thích thịt.'],
+    ['#ai:Kim', "I'm Kim. I like bread and carrots.", 'Mình là Kim. Mình thích bánh mì và cà rốt.'],
+    ['🥛', "Do you like milk? Yes, I do. It's good for you!", 'Bạn có thích sữa không? Mình có thích. Sữa tốt cho bạn!'],
+    ['#hotchoc', "I'm Purple Bat. I like hot chocolate!", 'Mình là Dơi Tím. Mình thích sô-cô-la nóng!'],
+  ], q: [['What does Mia like?', 'Mia thích món gì?', '🐟', '🥩', '🍞'], ['Does Leo like rice?', 'Leo có thích cơm không?', '=Yes', '=No'], ['What does Purple Bat like?', 'Dơi Tím thích gì?', '#hotchoc', '🥛', '#tea']] },
+  u13: { k: 'Lá thư', t: 'Dear Kim', v: 'Kim thân mến', l: [
+    ['✍️', 'Dear Kim, this is my new bedroom.', 'Kim thân mến, đây là phòng ngủ mới của mình.'],
+    ['#pillow', "There's a bed. There are eleven pillows on the bed!", 'Có một cái giường. Có mười một cái gối ở trên giường!'],
+    ['#shelf', "There's a shelf. There are twelve books on the shelf.", 'Có một cái kệ. Có mười hai quyển sách ở trên kệ.'],
+    ['#rug', "There's a teddy on the rug.", 'Có một con gấu bông ở trên thảm.'],
+    ['#blanket', "Where's Purple Bat? She's under the blanket!", 'Dơi Tím ở đâu? Bạn ấy ở dưới chăn!'],
+    ['#ai:Leo', 'Love, Leo.', 'Thân mến, Leo.'],
+  ], q: [['How many pillows?', 'Có mấy cái gối?', '=eleven', '=twelve', '=twenty'], ["What's on the rug?", 'Cái gì ở trên thảm?', '🧸', '📚', '#pillow'], ["Where's Purple Bat?", 'Dơi Tím ở đâu?', '#blanket', '#cupboard', '#shelf']] },
+  u14: { k: 'Bài miêu tả', t: 'What can it do?', v: 'Nó biết làm gì?', l: [
+    ['🐦', 'This is a bird. It can fly. It can sing.', 'Đây là con chim. Nó biết bay. Nó biết hót.'],
+    ['🐟', "This is a fish. It can swim. It can't walk.", 'Đây là con cá. Nó biết bơi. Nó không biết đi.'],
+    ['🐒', "This is a monkey. It can climb. It can't fly.", 'Đây là con khỉ. Nó biết leo trèo. Nó không biết bay.'],
+    ['🦜', 'This is a parrot. Can it talk? Yes, it can!', 'Đây là con vẹt. Nó biết nói không? Có, nó biết!'],
+    ['#ai:Leo', "This is Leo. He can run. Can he fly? No, he can't.", 'Đây là Leo. Bạn ấy biết chạy. Bạn ấy biết bay không? Không.'],
+    ['@', 'This is Purple Bat. She can fly, sing and dance!', 'Đây là Dơi Tím. Bạn ấy biết bay, hát và nhảy múa!'],
+  ], q: [['What can talk?', 'Con gì biết nói?', '🦜', '🐟', '🐒'], ['What can climb?', 'Con gì biết leo trèo?', '🐒', '🐟', '🐑'], ['Can a fish walk?', 'Cá biết đi không?', '=No', '=Yes']] },
+  u15: { k: 'Áp phích', t: 'Come to the beach!', v: 'Hãy đến bãi biển!', l: [
+    ['🏖️', "Come to the beach! Let's have fun!", 'Hãy đến bãi biển! Mình cùng vui chơi nào!'],
+    ['#suncream', "It's hot. Let's put on sun cream.", 'Trời nóng. Mình bôi kem chống nắng đi.'],
+    ['#sandcastle', "Let's make a sandcastle!", 'Mình xây lâu đài cát đi!'],
+    ['🐚', "Let's find ten shells!", 'Mình tìm mười cái vỏ sò đi!'],
+    ['🦀', "Look! A crab! Don't touch it.", 'Nhìn kìa! Con cua! Đừng chạm vào nó.'],
+    ['#bin', "Let's tidy up! Put it in the bin.", 'Mình dọn dẹp đi! Bỏ rác vào thùng.'],
+    ['@', "Goodbye, beach! Let's go home.", 'Tạm biệt bãi biển! Mình về nhà thôi.'],
+  ], q: [["Don't touch the...", 'Đừng chạm vào con gì?', '🦀', '🐚', '⛵'], ["Let's make a...", 'Mình cùng xây cái gì?', '#sandcastle', '⛵', '#bucket'], ["Let's find ten...", 'Mình cùng tìm mười cái gì?', '🐚', '🦀', '⛵']] },
+};
+
+// NGHE VA DOC (theo muc "Listen and read" dau moi bai): truyen tranh 4 khung, VIET MOI hoan toan.
+// Chi theo CHU DE, tu vung va mau cau o muc luc sach; cot truyen, loi thoai, nhan vat la cua app, KHONG phong theo truyen cua sach.
+// f = 4 khung: [ [hinh cua khung], [ai noi, tieng Anh, nghia], ... ]
+const AI = { M: ['#ai:Mia', 'Mia'], L: ['#ai:Leo', 'Leo'], K: ['#ai:Kim', 'Kim'], B: ['@', 'Purple Bat'], U: ['#ai:Mum', 'Mum'], D: ['#ai:Dad', 'Dad'], G: ['#ai:Grandma', 'Grandma'] };
+const BAI_SACH = {
+  hello: { t: 'Hello, Purple Bat!', v: 'Xin chào Dơi Tím!', f: [
+    [['🌳', '@'], ['B', 'Hello, hello! How are you?', 'Xin chào! Bạn khoẻ không?'], ['M', "I'm fine, thank you.", 'Mình khoẻ, cảm ơn bạn.']],
+    [['#p:sister', '@'], ['M', "I'm Mia. What's your name?", 'Mình là Mia. Bạn tên là gì?'], ['B', "I'm Purple Bat!", 'Mình là Dơi Tím!']],
+    [['#num:5'], ['L', 'How old are you, Purple Bat?', 'Bạn mấy tuổi rồi, Dơi Tím?'], ['B', 'One, two, three, four, five. Five!', 'Một, hai, ba, bốn, năm. Năm tuổi!']],
+    [['🌈'], ['B', 'Look! Red, yellow, green, purple!', 'Nhìn kìa! Đỏ, vàng, xanh lá, tím!'], ['L', 'Goodbye, Purple Bat!', 'Tạm biệt Dơi Tím!']],
+  ], q: [["What's the bat's name?", 'Bạn dơi tên là gì?', '=Purple Bat', '=Mia', '=Leo'], ['How old is Purple Bat?', 'Dơi Tím mấy tuổi?', '=five', '=two', '=ten']] },
+  u1: { t: "Leo's pictures", v: 'Tranh của Leo', f: [
+    [['✏️', '#p:brother'], ['L', "Look at my picture. What's this?", 'Nhìn tranh của mình này. Đây là cái gì?'], ['M', "It's a ruler!", 'Đó là cái thước!']],
+    [['🖊️'], ['L', "No! It's a pen.", 'Không! Đó là bút mực.'], ['B', 'Oh! A big pen!', 'Ồ! Cái bút to quá!']],
+    [['🎒'], ['L', "What's this?", 'Đây là cái gì?'], ['B', "It's a red house!", 'Đó là ngôi nhà màu đỏ!'], ['L', "No! It's a bag.", 'Không! Đó là cái cặp.']],
+    [['@', '✏️'], ['L', "And this? It's purple!", 'Còn đây? Nó màu tím!'], ['B', "It's me! Thank you, Leo!", 'Là mình! Cảm ơn Leo!']],
+  ], q: [["What's red?", 'Cái gì màu đỏ?', '🎒', '🖊️', '📏'], ['Is it a ruler?', 'Tranh đầu tiên là cái thước à?', '=No', '=Yes'], ["Who's purple?", 'Ai màu tím?', '@', '#p:brother', '#p:sister']] },
+  u2: { t: 'The toy box', v: 'Thùng đồ chơi', f: [
+    [['📦', '🧸'], ['M', 'Is this your teddy, Leo?', 'Đây là gấu bông của bạn à, Leo?'], ['L', 'Yes, it is. Thank you!', 'Đúng rồi. Cảm ơn bạn!']],
+    [['📦', '🚂'], ['L', 'Is this your train?', 'Đây là tàu hoả của bạn à?'], ['M', "No, it isn't. It's your train!", 'Không phải. Đó là tàu của bạn mà!']],
+    [['📦', '#doll'], ['M', 'Is this your doll? It is purple.', 'Đây là búp bê của bạn à? Nó màu tím.'], ['L', "No, it isn't!", 'Không phải!']],
+    [['📦', '@'], ['B', "I'm not a doll! I'm Purple Bat!", 'Mình không phải búp bê! Mình là Dơi Tím!'], ['M', 'Oh! Come and play!', 'Ồ! Ra đây chơi nào!']],
+  ], q: [["What's Leo's?", 'Cái gì là của Leo?', '🧸', '#doll', '🪁'], ["Who's in the box?", 'Ai ở trong thùng?', '@', '#p:mum', '#p:brother'], ["Is it Mia's train?", 'Tàu hoả là của Mia à?', '=No', '=Yes']] },
+  u3: { t: 'Shadow games', v: 'Trò chơi bóng tay', f: [
+    [['#hands'], ['M', 'These are my hands. Look!', 'Đây là hai tay của mình. Nhìn này!'], ['L', "It's a bird!", 'Một con chim!']],
+    [['#arms'], ['L', 'These are my arms.', 'Đây là hai cánh tay của mình.'], ['M', "It's a tree!", 'Một cái cây!']],
+    [['#fingers', '🐰'], ['M', 'These are my fingers. One, two!', 'Đây là các ngón tay của mình. Một, hai!'], ['L', "It's a rabbit!", 'Một con thỏ!']],
+    [['#ears', '@'], ['L', 'Oh! Two big ears! Is it a cat?', 'Ồ! Hai cái tai to! Con mèo à?'], ['B', 'No! These are my ears!', 'Không! Đây là tai của mình!']],
+  ], q: [["What's the bird?", 'Con chim làm bằng gì?', '#hands', '#ears', '👃'], ['Is it a cat?', 'Đó là con mèo à?', '=No', '=Yes'], ["Who's got big ears?", 'Ai có tai to?', '@', '#p:sister', '#p:brother']] },
+  u4: { t: 'The cat in the tree', v: 'Con mèo trên cây', f: [
+    [['🌳', '🐱'], ['M', 'Look! A cat in the tree!', 'Nhìn kìa! Con mèo ở trên cây!'], ['L', 'Oh no!', 'Ôi không!']],
+    [['#p:postman'], ['L', 'Is he a fireman?', 'Chú ấy là lính cứu hoả à?'], ['M', "No, he isn't. He's a postman.", 'Không phải. Chú ấy là người đưa thư.']],
+    [['#p:fireman'], ['L', 'Is he a fireman?', 'Chú ấy là lính cứu hoả à?'], ['M', 'Yes, he is! Hello!', 'Đúng rồi! Cháu chào chú!']],
+    [['@', '🐱'], ['B', 'Look! The cat is on my head!', 'Nhìn này! Con mèo ở trên đầu mình!'], ['M', "She's a fireman, too!", 'Bạn ấy cũng là lính cứu hoả!']],
+  ], q: [["What's in the tree?", 'Con gì ở trên cây?', '🐱', '🐶', '🐰'], ["Who's the fireman?", 'Ai là lính cứu hoả?', '#p:fireman', '#p:postman', '#p:farmer'], ["Where's the cat now?", 'Bây giờ con mèo ở đâu?', '@', '🌳', '🏠']] },
+  u5: { t: 'My hat!', v: 'Cái mũ của mình!', f: [
+    [['#hat', '#p:brother'], ['L', "Where's my hat?", 'Mũ của mình đâu rồi?'], ['M', 'Is it on the slide?', 'Nó ở trên cầu trượt à?']],
+    [['#slide'], ['L', "No, it isn't.", 'Không phải.'], ['M', 'Is it under the seesaw?', 'Nó ở dưới bập bênh à?']],
+    [['#pool'], ['L', "No! Is it in the pool?", 'Không! Nó ở trong bể bơi à?'], ['M', 'No. Look in the tree!', 'Không. Nhìn trên cây kìa!']],
+    [['🌳', '@'], ['B', "Shh! It's my bed.", 'Suỵt! Đây là giường của mình.'], ['L', 'Purple Bat is in my hat!', 'Dơi Tím ở trong mũ của mình!']],
+  ], q: [["Where's the hat?", 'Cái mũ ở đâu?', '🌳', '#pool', '#slide'], ["What's in the hat?", 'Ai ở trong mũ?', '@', '🐱', '🧸'], ['Is the hat in the pool?', 'Mũ ở trong bể bơi à?', '=No', '=Yes']] },
+  u6: { t: 'A rainy day', v: 'Ngày mưa', f: [
+    [['☂️'], ['L', "Is this Mum's umbrella?", 'Đây là ô của mẹ à?'], ['M', "No. It's Grandma's umbrella.", 'Không. Đó là ô của bà.']],
+    [['#own:mum:☂️'], ['U', 'This is my umbrella.', 'Đây là ô của mẹ.'], ['G', 'Thank you, Leo!', 'Cảm ơn Leo!']],
+    [['#p:cousin'], ['M', "Oh no! Where's my cousin's umbrella?", 'Ôi không! Ô của em họ mình đâu?'], ['L', "And Dad's umbrella?", 'Còn ô của bố nữa?']],
+    [['@', '☂️'], ['B', "This is Purple Bat's umbrella!", 'Đây là ô của Dơi Tím!'], ['M', "It's very big. Thank you!", 'Nó to lắm. Cảm ơn bạn!']],
+  ], q: [["Who's got an umbrella?", 'Ai có ô?', '#p:grandma', '#p:dad', '#p:cousin'], ["Is Purple Bat's umbrella big?", 'Ô của Dơi Tím to không?', '=Yes', '=No']] },
+  u7: { t: 'Two funny ears', v: 'Đôi tai buồn cười', f: [
+    [['👕', '👖'], ['U', "This is Leo's T-shirt.", 'Đây là áo phông của Leo.'], ['M', 'Are these his trousers?', 'Đây là quần dài của bạn ấy à?'], ['U', 'Yes, they are.', 'Đúng rồi.']],
+    [['🧦'], ['M', "Where are Dad's socks?", 'Tất của bố đâu ạ?'], ['U', 'Oh no! No socks!', 'Ôi không! Không có tất!']],
+    [['#shoes'], ['M', 'Are these his socks?', 'Đây là tất của bố à?'], ['U', "No, they aren't. These are shoes.", 'Không phải. Đây là đôi giày.']],
+    [['@', '🧦'], ['M', 'Look at Purple Bat! Socks on her ears!', 'Nhìn Dơi Tím kìa! Tất ở trên tai bạn ấy!'], ['B', 'This is my new hat!', 'Đây là mũ mới của mình!']],
+  ], q: [["What's on Purple Bat's ears?", 'Cái gì ở trên tai Dơi Tím?', '🧦', '#shoes', '👕'], ["Are they Leo's trousers?", 'Đó là quần dài của Leo à?', '=Yes', '=No'], ["Are the socks Mum's?", 'Đôi tất là của mẹ à?', '=No', '=Yes']] },
+  u8: { t: "Who's singing?", v: 'Ai đang hát thế?', f: [
+    [['🏠'], ['L', 'La la la! Is it Mum?', 'La la la! Mẹ hát à?'], ['M', "No, it isn't. Mum is in the garden.", 'Không phải. Mẹ ở ngoài vườn.']],
+    [['#room:kitchen'], ['L', 'Is Dad in the kitchen?', 'Bố ở trong bếp à?'], ['M', "No, he isn't.", 'Không có.']],
+    [['#room:garden'], ['L', 'Where are Mum and Dad?', 'Bố mẹ ở đâu?'], ['M', "They're in the garden.", 'Bố mẹ ở ngoài vườn.']],
+    [['#room:bath', '@'], ['L', "Who's in the bathroom?", 'Ai ở trong phòng tắm?'], ['B', "It's me! La la la!", 'Mình đây! La la la!']],
+  ], q: [['Where are Mum and Dad?', 'Bố mẹ ở đâu?', '#room:garden', '#room:kitchen', '#room:bath'], ["Who's in the bathroom?", 'Ai ở trong phòng tắm?', '@', '#p:mum', '#p:dad'], ['Is Dad in the kitchen?', 'Bố ở trong bếp à?', '=No', '=Yes']] },
+  u9: { t: 'Fruit for four', v: 'Trái cây cho bốn bạn', f: [
+    [['🍐'], ['M', "I've got a pear.", 'Mình có một quả lê.'], ['L', "I've got two bananas.", 'Mình có hai quả chuối.']],
+    [['🍎'], ['K', "I've got an apple.", 'Mình có một quả táo.'], ['B', "Oh! I haven't got a lunch box.", 'Ôi! Mình không có hộp cơm trưa.']],
+    [['🍐', '🍌', '🍎'], ['M', 'Come here, Purple Bat!', 'Lại đây nào, Dơi Tím!'], ['L', 'This is for you.', 'Phần này cho bạn.']],
+    [['@', '🍪'], ['B', "Thank you! Look, I've got four biscuits!", 'Cảm ơn! Nhìn này, mình có bốn cái bánh quy!'], ['K', 'One for you and one for me!', 'Một cái cho bạn, một cái cho mình!']],
+  ], q: [["What's Mia got?", 'Mia có gì?', '🍐', '🍌', '🍎'], ["What's Purple Bat got?", 'Dơi Tím có gì?', '🍪', '🥪', '🍐'], ['How many bananas?', 'Có mấy quả chuối?', '=two', '=one', '=five']] },
+  u10: { t: 'The shape robot', v: 'Người máy hình khối', f: [
+    [['#p:curly'], ['K', "Hello! I've got a new friend.", 'Xin chào! Mình có một bạn mới.'], ['M', 'Is it a boy?', 'Bạn trai à?'], ['K', "No, it isn't!", 'Không phải!']],
+    [['📦'], ['K', "It's got a square face.", 'Bạn ấy có khuôn mặt hình vuông.'], ['L', 'A square face? Oh!', 'Mặt hình vuông á? Ồ!']],
+    [['🎲'], ['K', "It's got two circles. It hasn't got hair.", 'Bạn ấy có hai hình tròn. Bạn ấy không có tóc.'], ['M', 'What is it?', 'Đó là cái gì?']],
+    [['🤖', '@'], ['K', "It's my robot!", 'Đó là người máy của mình!'], ['B', "He's got long arms. Hello, robot!", 'Bạn ấy có tay dài. Xin chào người máy!']],
+  ], q: [["Who's the new friend?", 'Bạn mới là ai?', '🤖', '🐶', '#p:brother'], ['Has it got hair?', 'Bạn ấy có tóc không?', '=No', '=Yes'], ["What's got a square face?", 'Ai có mặt hình vuông?', '🤖', '@', '#p:curly']] },
+  u11: { t: 'A little lion', v: 'Chú sư tử nhỏ', f: [
+    [['🦒'], ['M', "I like giraffes. They're tall.", 'Mình thích hươu cao cổ. Chúng cao.'], ['L', "I like elephants. They're big!", 'Mình thích voi. Chúng to!']],
+    [['🦁'], ['B', "I don't like lions. They're big!", 'Mình không thích sư tử. Chúng to lắm!'], ['L', 'Look, Purple Bat!', 'Nhìn kìa, Dơi Tím!']],
+    [['🦁', '⚽'], ['M', "It's a little lion.", 'Đó là một chú sư tử nhỏ.'], ['L', "It's got a ball!", 'Nó có quả bóng!']],
+    [['@', '🦁'], ['B', "Oh! I'm little, too.", 'Ồ! Mình cũng nhỏ mà.'], ['B', 'I like you, little lion!', 'Mình thích bạn, sư tử nhỏ!']],
+  ], q: [['What does Mia like?', 'Mia thích con gì?', '🦒', '🐘', '🦁'], ["What's the lion got?", 'Sư tử có gì?', '⚽', '🪁', '🧸'], ['Is the lion big?', 'Chú sư tử đó to à?', '=No', '=Yes']] },
+  u12: { t: "Purple Bat's dinner", v: 'Bữa tối của Dơi Tím', f: [
+    [['🍚'], ['D', 'Do you like rice, Mia?', 'Con thích cơm không, Mia?'], ['M', 'Yes, I do. Thank you, Dad.', 'Có ạ. Con cảm ơn bố.']],
+    [['🥕'], ['D', 'Do you like carrots, Leo?', 'Con thích cà rốt không, Leo?'], ['L', "No, I don't. I like meat.", 'Không ạ. Con thích thịt.']],
+    [['@', '#yogurt'], ['D', 'What do you like, Purple Bat?', 'Cháu thích gì, Dơi Tím?'], ['B', 'I like yogurt and carrots!', 'Cháu thích sữa chua và cà rốt!']],
+    [['#yogurt', '🥕'], ['M', 'Carrots in yogurt? Oh no!', 'Cà rốt trong sữa chua á? Ôi không!'], ['L', "Yum! It's good!", 'Ngon quá! Ngon thật!']],
+  ], q: [['What does Leo like?', 'Lúc đầu Leo thích gì?', '🥩', '🥕', '🐟'], ['What does Purple Bat like?', 'Dơi Tím thích gì?', '#yogurt', '🍚', '🥩'], ['Does Mia like rice?', 'Mia có thích cơm không?', '=Yes', '=No']] },
+  u13: { t: 'The pillow house', v: 'Ngôi nhà gối', f: [
+    [['🛏️'], ['M', "There's a bed. There are no pillows!", 'Có cái giường. Không có cái gối nào!'], ['L', "There's no blanket!", 'Không có chăn!']],
+    [['#cupboard'], ['M', 'Are they in the cupboard?', 'Chúng ở trong tủ à?'], ['L', 'No. There are twelve books.', 'Không. Có mười hai quyển sách.']],
+    [['#rug'], ['M', "There's a house on the rug!", 'Có một ngôi nhà ở trên thảm!'], ['L', 'There are eleven pillows!', 'Có mười một cái gối!']],
+    [['#pillow', '@'], ['B', 'Hello! This is my pillow house.', 'Xin chào! Đây là nhà gối của mình.'], ['M', "It's a very good house!", 'Ngôi nhà đẹp lắm!']],
+  ], q: [['How many books?', 'Có mấy quyển sách?', '=twelve', '=eleven', '=twenty'], ["Where's the house?", 'Ngôi nhà ở đâu?', '#rug', '#cupboard', '🛏️'], ["What's the house?", 'Ngôi nhà làm bằng gì?', '#pillow', '📚', '🧸']] },
+  u14: { t: 'The big show', v: 'Buổi biểu diễn', f: [
+    [['#p:sister'], ['M', 'I can sing. La la la!', 'Mình biết hát. La la la!'], ['K', 'I can dance!', 'Mình biết nhảy múa!']],
+    [['🐶'], ['L', 'This is my dog. He can run.', 'Đây là con chó của mình. Nó biết chạy.'], ['M', 'Can he talk?', 'Nó biết nói không?'], ['L', "No, he can't!", 'Không!']],
+    [['@'], ['K', 'Can Purple Bat fly?', 'Dơi Tím biết bay không?'], ['B', 'Yes, I can. Look at me!', 'Có chứ. Nhìn mình này!']],
+    [['⭐', '@'], ['L', 'Oh no! I can\'t fly and I can\'t sing.', 'Ôi! Mình không biết bay và không biết hát.'], ['B', 'You can draw. Draw a star for me!', 'Bạn biết vẽ mà. Vẽ cho mình một ngôi sao nhé!']],
+  ], q: [['Who can fly?', 'Ai biết bay?', '@', '🐶', '#p:sister'], ['Can the dog talk?', 'Con chó biết nói không?', '=No', '=Yes'], ['What can Leo do?', 'Leo biết làm gì?', '=draw', '=fly', '=sing']] },
+  u15: { t: 'The sand bat', v: 'Chú dơi cát', f: [
+    [['🏖️'], ['L', "Let's go to the beach!", 'Mình ra bãi biển đi!'], ['M', "Let's make a sandcastle!", 'Mình xây lâu đài cát nhé!']],
+    [['🌊'], ['L', 'Oh no! The sea!', 'Ôi không! Nước biển!'], ['M', 'Where is my sandcastle?', 'Lâu đài cát của mình đâu rồi?']],
+    [['#bucket', '#spade'], ['B', "Let's make a big sand bat!", 'Mình làm một chú dơi cát thật to đi!'], ['L', "I've got a bucket and a spade.", 'Mình có xô và xẻng.']],
+    [['🐚', '@'], ['M', 'Two shells for the eyes!', 'Hai cái vỏ ốc làm mắt!'], ['B', "It's me! Let's have an ice cream!", 'Là mình đấy! Mình ăn kem nhé!']],
+  ], q: [["What's Leo got?", 'Leo có gì?', '#bucket', '🐚', '🍦'], ['What are the eyes?', 'Mắt chú dơi cát làm bằng gì?', '🐚', '⚽', '#spade'], ['Is the sand bat big?', 'Chú dơi cát to không?', '=Yes', '=No']] },
+};

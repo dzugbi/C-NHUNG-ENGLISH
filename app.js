@@ -7,7 +7,7 @@ const app = $('#app');
 
 // ---- Luu tien do ----
 const KEY = 'vo-tieng-anh-1';
-const S = Object.assign({ name: '', stars: {}, letters: {}, off: {}, rate: 0.8, accent: 'en-GB', last: '' }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
+const S = Object.assign({ name: '', stars: {}, letters: {}, off: {}, rate: 0.8, accent: 'en-GB', last: '', doc: {}, mic: 0 }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })());
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { toast('Máy không cho lưu tiến độ. Hãy tắt chế độ ẩn danh.'); } };
 
 // ---- Bieu tuong ----
@@ -64,13 +64,13 @@ const unit = id => UNITS.find(u => u.id === id);
 const W = a => ({ en: a[0], vi: a[1], pic: a[2], s: a[3], sv: a[4], sp: a[5] || a[2] });
 const wordsOf = u => u.review ? u.review.flatMap(id => wordsOf(unit(id))) : u.words.filter(w => !(S.off[u.id] || []).includes(w[0])).map(W);
 const clash = (a, b) => a.en === b.en || a.pic === b.pic || CONFUSE.some(g => g.includes(a.en) && g.includes(b.en));
-const ACT = { cards: 'Thẻ từ', listen: 'Nghe và chọn hình', memory: 'Lật thẻ tìm cặp', spell: 'Ghép chữ', sent: 'Nghe câu', letters: 'Tập tô chữ', sound: 'Nghe âm', abc: 'Thứ tự chữ cái', speak: 'Bé tập nói' };
-const ACTIC = { letters: 'pen', sound: 'ear', abc: 'spell' };
+const ACT = { cards: 'Thẻ từ', listen: 'Nghe và chọn hình', memory: 'Lật thẻ tìm cặp', spell: 'Ghép chữ', sent: 'Nghe câu', letters: 'Tập tô chữ', sound: 'Nghe âm', abc: 'Thứ tự chữ cái', book: 'Nghe và đọc', read: 'Bài đọc theo sách', speak: 'Bé tập nói' };
+const ACTIC = { book: 'book', letters: 'pen', sound: 'ear', abc: 'spell', read: 'book' };
 const spellable = w => /^[a-z]{2,8}$/i.test(w.en);
 function actsOf(u) {
   if (u.acts) return u.acts;
   const n = wordsOf(u).length;
-  return ['cards', n >= 4 && 'listen', n >= 4 && 'memory', wordsOf(u).some(spellable) && 'spell', n >= 4 && 'sent', u.letters && 'letters', u.sound && 'sound', u.abc && 'abc', 'speak'].filter(a => a && !(u.review && a === 'cards'));
+  return ['cards', n >= 4 && 'listen', n >= 4 && 'memory', wordsOf(u).some(spellable) && 'spell', n >= 4 && 'sent', u.letters && 'letters', u.sound && 'sound', u.abc && 'abc', (BAI_SACH[u.id] || S.doc[u.id]) && 'book', BAI_DOC[u.id] && 'read', 'speak'].filter(a => a && !(u.review && a === 'cards'));
 }
 const got = (u, a) => a === 'letters' ? (n => n === u.letters.length ? 3 : n ? 1 : 0)([...u.letters].filter(c => S.letters[c]).length) : (S.stars[u.id] || {})[a] || 0;
 const doneN = u => actsOf(u).filter(a => got(u, a)).length;
@@ -183,6 +183,68 @@ const PLAY = {
       $$('.key').forEach(b => b.onclick = async () => { if (lock) return; if (b.textContent !== c) { miss++; beep(0); b.style.opacity = .3; return; } lock = 1; beep(1); $('.gap').innerHTML = seq(1); await say([0, 1, 2, 3].map(k => A[s + k].toUpperCase()).join(', ')); await wait(400); if (me !== alive) return; if (++i < 6) show(); else finish(u, 'abc', grade(miss)); });
     }; show();
   },
+  // Bai doc: nghe, doc tung cau (may cham tu nao chua dung), roi tra loi cau hoi
+  read(u, act = 'read', d = BAI_DOC[u.id]) {
+    const me = alive, P = p => p === '@' ? mascot() : pic(p), WD = d.l.map(x => x[1].split(/\s+/)), res = d.l.map(() => null);
+    let i = 0, miss = 0, run = 0, vi = 0, cur = 0, tw = null, busy = 0; play('u/' + u.id); // cur: cau dang doc, tw: tu dang doc lai
+    leave = () => { try { sr?.abort(); } catch { /* da dung */ } };
+    const story = () => {
+      run++; prog(i / (d.q.length + 1));
+      $('.stage').innerHTML = `<div class="story ${vi ? 'vi-on' : ''}">${d.k ? `<p class="kind">${esc(d.k)}</p>` : ''}<h2 lang="en">${esc(d.t)}${d.v ? `<small lang="vi">${esc(d.v)}</small>` : ''}</h2>${d.l.map(([p, , v, who, fr], k) => `${fr ? `<div class="fr" role="img" aria-label="Tranh ${fr}" style="background-image:url(tranh/t-${u.id}.webp);background-position:${fr % 2 ? 0 : 100}% ${fr < 3 ? 0 : 100}%"><b>${fr}</b></div>` : ''}<button class="ln ${who ? 'talk' : ''}" data-k="${k}"><span class="p">${P(p)}${who ? `<b lang="en">${who}</b>` : ''}</span><span class="tx" lang="en">${WD[k].map((w, n) => `<i class="wd" data-w="${n}">${esc(w)}</i>`).join(' ')}${v ? `<small lang="vi">${esc(v)}</small>` : ''}</span></button>`).join('')}</div>
+        <p class="note" role="status"></p><div class="row ctl"><button class="big alt" id="all">${ic('ear')}Nghe</button>${d.v ? `<button class="big alt" id="vi" aria-pressed="${!!vi}">Nghĩa</button>` : ''}<button class="big rec" id="mic"></button><button class="big" id="q">${d.q.length ? 'Câu hỏi' : 'Xong'}${ic('next')}</button></div>`;
+      const ls = $$('.ln'), note = m => { const n = $('.note'); if (n) n.textContent = m; };
+      const mark = k => ls.forEach((b, n) => b.classList.toggle('now', n === k)), see = k => ls[k]?.scrollIntoView({ block: 'nearest' });
+      const bare = w => w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, '');
+      const label = () => { const m = $('#mic'); if (m) m.innerHTML = busy ? ic('stop') + 'Xong' : ic('speak') + (tw !== null ? 'Đọc lại từ' : cur < ls.length ? 'Bé đọc' : 'Đọc lại'); };
+      const paint = () => ls.forEach((b, k) => $$('.wd', b).forEach((e, n) => { const r = res[k]?.[n]; e.className = 'wd' + (r === true ? ' ok' : r === false ? ' bad' : '') + (tw !== null && k === cur && n === tw ? ' on' : ''); }));
+      const next = () => { const k = res.findIndex(r => !r); return k < 0 ? ls.length : k; };
+      const sum = () => { const a = res.flat(), g = a.filter(Boolean).length; note(g === a.length ? `Tuyệt vời! Bé đọc đúng cả ${g} từ.` : `Bé đọc đúng ${g} trên ${a.length} từ. Chạm chữ đỏ để nghe rồi đọc lại.`); };
+      const read = async (k, on) => { const id = ++run; for (; k < ls.length; k++) { mark(k); if (on) see(k); await say(d.l[k][1]); if (id !== run || me !== alive) return; if (!on) break; await wait(350); if (id !== run || me !== alive) return; } mark(cur); };
+      const word = (k, n) => { run++; cur = k; tw = n; mark(k); paint(); label(); note(`Nghe từ "${bare(WD[k][n])}" rồi bấm Đọc lại từ.`); say(bare(WD[k][n]), .85); };
+      ls.forEach((b, k) => b.onclick = e => {
+        if (busy) return; const w = e.target.closest('.wd.bad'); if (w) return word(k, +w.dataset.w);
+        cur = k; tw = null; paint(); label(); read(k);
+      });
+      $('#all').onclick = () => { if (busy) return; $('.story').scrollTop = 0; read(0, 1); };
+      if ($('#vi')) $('#vi').onclick = e => { vi = !vi; $('.story').classList.toggle('vi-on', vi); e.currentTarget.setAttribute('aria-pressed', vi); };
+      $('#mic').onclick = async () => {
+        if (busy) return sr?.finish();
+        if (!SR) return toast('Máy này chưa chấm phát âm được. Hãy mở app bằng Chrome (Android, máy tính) hoặc Safari (iPhone, iPad).');
+        if (!S.mic) { if (!await micAsk() || me !== alive || !$('#mic')) return; }
+        if (cur >= ls.length) { res.fill(null); cur = 0; tw = null; paint(); }
+        run++; synth?.cancel(); talk++; busy = 1; const k = cur, n = tw, ws = n === null ? WD[k] : [WD[k][n]]; mark(k); see(k); label(); note(n === null ? 'Đang nghe... Bé đọc to câu đang sáng nhé.' : `Đang nghe... Bé đọc từ "${bare(ws[0])}".`);
+        const { outs, err } = await hear(o => score(ws, o).every(Boolean)); busy = 0; if (me !== alive || !ls[0].isConnected) return;
+        if (!outs.length) { label(); return note(HEAR_ERR[err] || 'Chưa nghe rõ. Bé đọc to hơn chút nhé.'); }
+        const r = score(ws, outs), ok = r.every(Boolean); beep(ok);
+        if (n !== null) { res[k][n] = r[0]; if (!ok) { paint(); label(); note('Gần đúng rồi! Nghe lại rồi đọc lại nhé.'); return say(bare(ws[0]), .85); } tw = null; }
+        else res[k] = r;
+        cur = next(); paint(); mark(cur); see(cur); label();
+        if (cur >= ls.length) sum(); else note(ok ? 'Đúng rồi! Đọc câu tiếp theo nào.' : 'Chữ đỏ chưa đúng, lát nữa bé luyện lại. Đọc câu tiếp theo nào.');
+      };
+      $('#q').onclick = () => { if (busy) return; run++; synth?.cancel(); if (d.q.length) ask(); else finish(u, act, 3); };
+      paint(); label(); if (cur >= ls.length) sum(); else note('Nghe trước, rồi bấm Bé đọc và đọc từng câu.');
+    };
+    const ask = () => {
+      const [q, v, ok, ...no] = d.q[i], txt = ok[0] === '=', o = txt && no.length === 1 ? ['=Yes', '=No'] : shuffle([ok, ...no]); let lock = 0; prog((i + 1) / (d.q.length + 1));
+      $('.stage').innerHTML = `<div class="row">${slowBtn}${earBtn('sm')}<span class="mas" data-mas>${mascot()}</span></div><div class="qs" lang="en">${esc(q)}<small lang="vi">${esc(v)}</small></div>
+        <div class="${txt ? 'keys pick' : 'ops'}">${o.map((x, k) => `<button class="${txt ? 'key' : 'tile'}" data-k="${k}" ${txt ? 'lang="en"' : `aria-label="Hình ${k + 1}"`}>${txt ? esc(x.slice(1)) : P(x)}</button>`).join('')}</div><div class="row"><button class="big alt" id="re">${ic('book')}Xem lại bài</button></div>`;
+      ears(q); say(q); $('#re').onclick = story;
+      $$('[data-k]').forEach(b => b.onclick = async () => {
+        if (lock || b.classList.contains('no')) return;
+        if (o[b.dataset.k] !== ok) { miss++; beep(0); b.classList.add('no'); say(q, .85); return; }
+        lock = 1; beep(1); b.classList.add('yes'); $('#re').disabled = true; if (txt) await say(ok.slice(1)); await wait(900); if (me !== alive) return;
+        if (++i < d.q.length) ask(); else finish(u, act, miss === 0 ? 3 : miss <= 2 ? 2 : 1);
+      });
+    }; story();
+  },
+  // Bai doc theo sach: bai co san cua app, hoac bai bo me tu nhap (chi luu trong may)
+  book(u) {
+    if (!S.doc[u.id]) { const d = BAI_SACH[u.id]; return PLAY.read(u, 'book', { ...d, l: d.f.flatMap(([, ...say], n) => say.map(([w, en, v], k) => [AI[w][0], en, v, AI[w][1], k ? 0 : n + 1])) }); }
+    const b = S.doc[u.id], ws = [...u.words].sort((x, y) => y[0].length - x[0].length);
+    const hit = s => ws.find(w => new RegExp('\\b' + w[0].replace(/[^a-z -]/gi, '').replace(/s$/, '') + '(s|es)?\\b', 'i').test(s));
+    const l = b.x.split(/\n+/).flatMap(s => s.trim().length <= 80 ? [s.trim()] : s.match(/[^.!?]+[.!?]+["'\u201d\u2019]*|[^.!?]+$/g) || []).map(s => s.trim()).filter(s => /[a-z]/i.test(s));
+    PLAY.read(u, 'book', { t: b.t || u.title, v: '', q: [], l: l.map(s => [hit(s)?.[2] || '@', s, '']) });
+  },
   speak(u) {
     const ws = u.acts ? wordsOf(u) : shuffle(wordsOf(u)).slice(0, 6), me = alive; let i = 0, rec, stream, url, timer; play('u/' + u.id);
     const stopMic = () => { clearTimeout(timer); stream?.getTracks().forEach(t => t.stop()); stream = null; };
@@ -270,19 +332,27 @@ function trace(c) {
 }
 
 // ---- Bo me ----
-function parents() {
+function parents(want) {
   const done = UNITS.filter(full).length;
   app.innerHTML = `<div class="hi"><h1>Dành cho bố mẹ</h1></div>
   <section class="box"><h2>Bé của bạn</h2><label class="f">Tên bé<input type="text" id="nm" maxlength="20" value="${esc(S.name)}" placeholder="Gõ tên bé" autocomplete="off"></label><p>${total()} sao, ${done} phiếu bé ngoan, ${Object.keys(S.letters).length} trên 26 chữ cái đã tô.</p></section>
   <section class="box"><h2>Giọng đọc tiếng Anh</h2><label class="f">Giọng<select id="ac"><option value="en-GB">Anh (giống sách)</option><option value="en-US">Mỹ</option></select></label><label class="f">Tốc độ<input type="range" id="rt" min="0.5" max="1.1" step="0.1" value="${S.rate}"></label><div class="f"><span id="vn"></span><button class="big alt" id="ts">${ic('ear')}Nghe thử</button></div>
     <details><summary>Không nghe thấy gì?</summary><p>iPhone, iPad: gạt nút im lặng ở cạnh máy sang chế độ có chuông. Muốn giọng hay hơn, vào Cài đặt, Trợ năng, Nội dung được đọc, Giọng nói, Tiếng Anh rồi tải một giọng Anh.</p><p>Android: vào Cài đặt, tìm "Chuyển văn bản thành giọng nói", chọn Google rồi cài dữ liệu giọng English (United Kingdom).</p></details></section>
+  <section class="box" id="bk"><h2>Bài đọc của riêng bé</h2><p>Mục Nghe và đọc đã có sẵn truyện tranh do app tự viết. Muốn bé đọc đúng bài trong quyển sách của bé, bố mẹ gõ vào đây, mỗi câu một dòng, bài này sẽ thay bài có sẵn. iPhone và Android có thể chụp trang sách rồi chép chữ trong ảnh để dán. Bài chỉ lưu trong máy này, không gửi lên mạng.</p>
+    <label class="f">Bài<select id="bu">${UNITS.filter(u => BAI_SACH[u.id]).map(u => `<option value="${u.id}">${u.id === 'hello' ? 'Mở đầu' : 'Bài ' + u.no}: ${esc(u.name)}</option>`).join('')}</select></label><label class="f">Tên bài<input type="text" id="bt" maxlength="60" lang="en" autocomplete="off"></label><label class="fx">Nội dung tiếng Anh<textarea id="bx" rows="7" maxlength="3000" lang="en" spellcheck="false"></textarea></label><div class="row"><button class="big" id="bs">Lưu bài đọc</button><button class="big alt" id="bd">Xoá bài này</button></div></section>
+  <section class="box"><h2>Chấm phát âm</h2><label class="ck"><input type="checkbox" id="mc" ${S.mic ? 'checked' : ''}> Cho phép chấm khi bé đọc bài</label><p>Cần có mạng. Khi chấm, trình duyệt gửi giọng đọc của bé tới Google (Chrome) hoặc Apple (Safari) để nhận ra chữ. App không lưu giọng của bé. Máy có thể nghe nhầm giọng trẻ nhỏ.</p></section>
   <section class="box"><h2>Từ trong từng bài</h2><p>Chạm vào từ để bật hoặc tắt. Từ bị gạch sẽ không hiện trong bài học và trò chơi.</p>${UNITS.filter(u => !u.review).map(u => `<details><summary>${typeof u.no === 'number' ? 'Bài ' + u.no : u.no}: ${esc(u.name)} (sách trang ${u.page})</summary><div class="chips" lang="en">${u.words.map(w => `<button class="chip ${(S.off[u.id] || []).includes(w[0]) ? 'off' : ''}" data-u="${u.id}" data-w="${esc(w[0])}">${esc(w[0])}</button>`).join('')}</div></details>`).join('')}</section>
   <section class="box"><h2>Cài lên màn hình chính</h2><p>iPhone, iPad: mở bằng Safari, bấm nút Chia sẻ, chọn Thêm vào MH chính.</p><p>Android: mở bằng Chrome, bấm dấu ba chấm, chọn Thêm vào màn hình chính.</p></section>
-  <section class="box"><h2>Nên biết</h2><p>Sao và tiến độ chỉ lưu trong máy này. Đổi máy hoặc xoá dữ liệu trình duyệt là mất. Giọng bé ghi âm không được lưu và không gửi đi đâu.</p><p>Bài học theo thứ tự, từ vựng và mẫu câu của sách Family and Friends 1, dùng kèm sách. App làm riêng cho gia đình, không phải sản phẩm của Oxford University Press, và không có tranh, truyện, bài hát của sách.</p><button class="big alt" id="rs">Xoá hết sao, học lại từ đầu</button></section>`;
+  <section class="box"><h2>Nên biết</h2><p>Sao và tiến độ chỉ lưu trong máy này. Đổi máy hoặc xoá dữ liệu trình duyệt là mất. Giọng bé ghi âm ở mục Bé tập nói không được lưu và không gửi đi đâu.</p><p>Bài học theo thứ tự, từ vựng và mẫu câu của sách Family and Friends 1, dùng kèm sách. App làm riêng cho gia đình, không phải sản phẩm của Oxford University Press, và không có tranh, truyện, bài hát của sách. Các bài đọc được viết riêng cho app, chỉ theo chủ đề, từ vựng và mẫu câu trong mục lục sách.</p><button class="big alt" id="rs">Xoá hết sao, học lại từ đầu</button></section>`;
   $('#nm').oninput = e => { S.name = e.target.value.trim(); save(); };
   const vn = () => { const v = voice(); $('#vn').textContent = v ? 'Đang dùng: ' + v.name : 'Chưa thấy giọng tiếng Anh trên máy'; }; vn(); setTimeout(() => $('#vn') && vn(), 800);
   $('#ac').value = S.accent; $('#ac').onchange = e => { S.accent = e.target.value; save(); vn(); say('Hello!'); }; $('#rt').onchange = e => { S.rate = +e.target.value; save(); say('This is my teddy.'); }; $('#ts').onclick = () => say("Hello! What's this? It's a pen.");
   $$('.chip').forEach(b => b.onclick = () => { const a = S.off[b.dataset.u] ||= [], k = a.indexOf(b.dataset.w); if (k >= 0) a.splice(k, 1); else { if (a.length >= unit(b.dataset.u).words.length - 1) return toast('Mỗi bài cần giữ lại ít nhất một từ.'); a.push(b.dataset.w); } b.classList.toggle('off'); save(); });
+  const bu = $('#bu'), load = () => { const b = S.doc[bu.value]; $('#bt').value = b?.t || ''; $('#bx').value = b?.x || ''; $('#bd').hidden = !b; };
+  if (S.doc[want] || BAI_SACH[want]) { bu.value = want; setTimeout(() => $('#bk')?.scrollIntoView()); } load(); bu.onchange = load;
+  $('#bs').onclick = () => { const x = $('#bx').value.trim(); if (!/[a-z]/i.test(x)) return toast('Bố mẹ gõ nội dung tiếng Anh trước nhé.'); S.doc[bu.value] = { t: $('#bt').value.trim(), x }; save(); load(); toast('Đã lưu. Bài nằm trong mục Nghe và đọc.'); };
+  let sd = 0; $('#bd').onclick = e => { if (!sd++) { e.target.textContent = 'Bấm lần nữa để xoá'; setTimeout(() => { sd = 0; if (e.target.isConnected) e.target.textContent = 'Xoá bài này'; }, 4000); return; } sd = 0; e.target.textContent = 'Xoá bài này'; delete S.doc[bu.value]; if (S.stars[bu.value]) delete S.stars[bu.value].book; save(); load(); toast('Đã xoá. App dùng lại bài có sẵn.'); };
+  $('#mc').onchange = e => { S.mic = e.target.checked ? 1 : 0; save(); };
   let sure = 0; $('#rs').onclick = e => { if (!sure++) { e.target.textContent = 'Bấm lần nữa để xoá, không lấy lại được'; setTimeout(() => { sure = 0; if (e.target.isConnected) e.target.textContent = 'Xoá hết sao, học lại từ đầu'; }, 4000); return; } S.stars = {}; S.letters = {}; S.trace = {}; S.last = ''; save(); parents(); toast('Đã xoá. Bé học lại từ đầu nhé.'); };
 }
 
@@ -292,7 +362,7 @@ function render() {
   alive++; talk++; synth?.cancel(); if (leave) { leave(); leave = null; }
   const [a, b, c] = location.hash.replace(/^#\/?/, '').split('/'); document.body.classList.remove('play'); scrollTo(0, 0);
   const u = a === 'u' && unit(b);
-  if (u && c && actsOf(u).includes(c)) PLAY[c](u); else if (u) unitPage(u); else if (a === 'abc' && STROKES[b] && LETTER_WORDS[b]) trace(b); else if (a === 'abc') abc(); else if (a === 'am' && SOUNDS.some(s => s.id === b)) soundGame(b); else if (a === 'bome') parents(); else home();
+  if (u && c && actsOf(u).includes(c)) PLAY[c](u); else if (u) unitPage(u); else if (a === 'abc' && STROKES[b] && LETTER_WORDS[b]) trace(b); else if (a === 'abc') abc(); else if (a === 'am' && SOUNDS.some(s => s.id === b)) soundGame(b); else if (a === 'bome') parents(b); else home();
   const tab = a === 'abc' || a === 'am' ? 'abc' : a === 'bome' ? 'bome' : '';
   $('#nav').innerHTML = [['', 'book', 'Bài học'], ['abc', 'pen', 'Chữ cái'], ['bome', 'people', 'Bố mẹ']].map(([h, i, t]) => `<a href="#/${h}" class="${tab === h ? 'on' : ''}" ${tab === h ? 'aria-current="page"' : ''}>${ic(i)}${t}</a>`).join('');
 }

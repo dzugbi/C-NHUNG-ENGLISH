@@ -9,7 +9,7 @@ const make = (w, f) => w.map(x => [...x.slice(0, 3), ...f(...x)]);
 const an = w => (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w;
 
 const UNITS = [
-  { id: 'hello', no: 'Mở đầu', title: 'Hello!', name: 'Chào hỏi', page: 4, cover: '#say:👋', acts: ['cards', 'speak'], words: [
+  { id: 'hello', no: 'Mở đầu', title: 'Hello!', name: 'Chào hỏi', page: 4, cover: '#say:👋', acts: ['cards', 'book', 'speak'], words: [
     ['Hello!', 'Xin chào!', '#say:👋', 'Hello!', 'Xin chào!'],
     ["What's your name?", 'Bạn tên là gì?', '#say:❓', "What's your name? My name's Anna.", 'Bạn tên là gì? Mình tên là Anna.'],
     ['How old are you?', 'Bạn mấy tuổi?', '#say:🎂', "How old are you? I'm six.", 'Bạn mấy tuổi? Mình sáu tuổi.'],
